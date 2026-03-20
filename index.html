@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(to bottom,#ffd1dc,#fff);overflow-x:hidden;}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3rem;
+  color:#d6336c;
+  text-align:center;
+  animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+.fade{opacity:0;transform:translateY(40px);transition:1s;}
+.fade.show{opacity:1;transform:translateY(0);}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+input{
+  padding:12px;
+  border-radius:20px;
+  border:1px solid #ccc;
+  margin-top:10px;
+}
+
+/* CENTER SCREENS */
+#lock,#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ENVELOPE */
+.envelope{
+  width:260px;height:180px;
+  background:#ff9aa2;
+  border-radius:8px;
+  cursor:pointer;
+  position:relative;
+}
+.envelope::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#ffb7c5;
+  clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+}
+
+/* CONTENT */
+#content{display:none;padding:30px;}
+
+.section{
+  max-width:900px;
+  margin:60px auto;
+  text-align:center;
+}
+
+.memory img{
+  width:280px;
+  border-radius:15px;
+  margin-top:20px;
+  margin-bottom:20px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.memory img:hover{transform:scale(1.08);}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:#ff4d6d;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-800px);opacity:0;}
+}
+
+/* IMAGE POPUP */
+#popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  align-items:center;
+  justify-content:center;
+}
+#popup img{max-width:40%;border-radius:15px;}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lock">
+  <h2>Enter the secret 💖</h2>
+  <input type="password" id="passwordInput" placeholder="Password">
+  <button id="unlockBtn">Unlock 💌</button>
+</div>
+
+<!-- INTRO -->
+<div id="intro" style="display:none;">
+  <div class="envelope" id="envelope"></div>
+  <p>Click to open 💌</p>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+  <h1 class="fade">Happy Birthday My Love 🎂</h1>
+
+  <div class="section fade">
+    <p id="typing"></p>
+  </div>
+
+  <div class="section fade">
+    <h2>Our Memory 💕</h2>
+    <div class="memory">
+      <img src="me.jpg" width="300" id="imgClick">
+      <p>Every moment with you is special.</p>
+    </div>
+  </div>
+
+  <div class="section fade">
+    <button id="finalBtn">Click Me 💖</button>
+  </div>
+</div>
+
+<div id="popup">
+  <img id="popupImg">
+</div>
+
+<audio id="music" src="music1.mp3" autoplay loop></audio>
+
+<script>
+/* ELEMENTS */
+const lock = document.getElementById("lock");
+const intro = document.getElementById("intro");
+const content = document.getElementById("content");
+const passwordInput = document.getElementById("passwordInput");
+const unlockBtn = document.getElementById("unlockBtn");
+const envelope = document.getElementById("envelope");
+const music = document.getElementById("music");
+const typing = document.getElementById("typing");
+const popup = document.getElementById("popup");
+const popupImg = document.getElementById("popupImg");
+const imgClick = document.getElementById("imgClick");
+const finalBtn = document.getElementById("finalBtn");
+
+/* PASSWORD */
+const correctPassword = "loveyou"; // CHANGE THIS
+
+unlockBtn.onclick = () => {
+  if(passwordInput.value === correctPassword){
+    lock.style.display="none";
+    intro.style.display="flex";
+  } else {
+    alert("Wrong password 💔");
+  }
+};
+
+/* OPEN LETTER */
+envelope.onclick = () => {
+  intro.style.display="none";
+  content.style.display="block";
+  music.play();
+  typeText();
+  setInterval(createHeart,300);
+  reveal();
+};
+
+/* TYPING */
+let text="To the girl who makes my world beautiful… Happy Birthday my love ❤️";
+let i=0;
+function typeText(){
+  if(i<text.length){
+    typing.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeText,50);
+  }
+}
+
+/* IMAGE POPUP */
+imgClick.onclick = () => {
+  popup.style.display="flex";
+  popupImg.src = imgClick.src;
+};
+popup.onclick = () => popup.style.display="none";
+
+/* FINAL */
+finalBtn.onclick = () => {
+  alert("I love you endlessly 💖");
+};
+
+/* HEARTS */
+function createHeart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+
+/* FADE IN */
+function reveal(){
+  document.querySelectorAll('.fade').forEach(el=>{
+    setTimeout(()=>el.classList.add('show'),200);
+  });
+}
+</script>
+
+</body>
+</html>
